@@ -1,0 +1,31 @@
+{
+    "title": "Input Schema for Viral Hook Library Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "platformUrls": {
+            "title": "Platform URLs",
+            "type": "array",
+            "description": "List of TikTok or Instagram Reels URLs to scrape for captions.",
+            "editor": "requestListSources",
+            "prefill": [
+                { "url": "https://www.tiktok.com/tag/viralhook" },
+                { "url": "https://www.instagram.com/reels/explore/" }
+            ]
+        },
+        "maxRequestsPerRun": {
+            "title": "Max Posts to Scrape",
+            "type": "integer",
+            "description": "Limit the number of posts scraped in a single run.",
+            "default": 50
+        },
+        "keywords": {
+            "title": "Keywords to Search",
+            "type": "array",
+            "description": "Filter captions by specific keywords for relevance.",
+            "editor": "stringArray",
+            "default": ["how to", "you won't believe", "stop scrolling"]
+        }
+    },
+    "required": ["platformUrls"]
+}

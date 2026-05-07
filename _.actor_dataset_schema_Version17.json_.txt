@@ -1,0 +1,69 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "platform": {
+            "type": "string",
+            "title": "Platform"
+        },
+        "url": {
+            "type": "string",
+            "title": "Post URL"
+        },
+        "caption": {
+            "type": "string",
+            "title": "Post Caption"
+        },
+        "likes": {
+            "type": "integer",
+            "title": "Number of Likes"
+        },
+        "shares": {
+            "type": "integer",
+            "title": "Number of Shares"
+        },
+        "keywordsMatched": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "title": "Matched Keywords"
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Hook Collection Overview",
+            "transformation": {
+                "fields": ["platform", "url", "caption", "likes", "shares", "keywordsMatched"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "platform": {
+                        "label": "Platform",
+                        "format": "text"
+                    },
+                    "url": {
+                        "label": "Post URL",
+                        "format": "link"
+                    },
+                    "caption": {
+                        "label": "Caption",
+                        "format": "text"
+                    },
+                    "likes": {
+                        "label": "Likes",
+                        "format": "number"
+                    },
+                    "shares": {
+                        "label": "Shares",
+                        "format": "number"
+                    },
+                    "keywordsMatched": {
+                        "label": "Keywords Matched",
+                        "format": "array"
+                    }
+                }
+            }
+        }
+    }
+}

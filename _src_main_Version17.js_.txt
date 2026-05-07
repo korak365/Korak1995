@@ -1,0 +1,66 @@
+// Import required modules
+import { Actor } from 'apify';
+import { CheerioCrawler, Dataset } from 'crawlee';
+
+await Actor.init();
+
+const { platformUrls = [], maxRequestsPerRun = 50, keywords = [] } = (await Actor.getInput()) || {};
+
+// Platform keyword mapping
+const platformMappings = {
+    'tiktok': { captionSelector: '.video-meta-caption', likeSelector: '.like-count', shareSelector: '.share-count' },
+    'instagram': { captionSelector: '.caption', likeSelector: '.likes-count', shareSelector: '.shares-count' },
+};
+
+// Utility function to detect the platform
+const detectPlatform = (url) => {
+    if (url.includes('tiktok')) return 'tiktok';
+    if (url.includes('instagram')) return 'instagram';
+    return 'unknown';
+};
+
+// Define crawler
+const crawler = new CheerioCrawler({
+    maxRequestsPerCrawl: maxRequestsPerRun,
+    async requestHandler({ request, $, log }) {
+        const url = request.loadedUrl;
+        log.info(`Scraping URL: ${url}`);
+
+        // Detect platform
+        const platform = detectPlatform(url);
+        const selectors = platformMappings[platform];
+
+        if (!selectors) {
+            log.warn(`Unknown platform for URL: ${url}`);
+            return;
+        }
+
+        // Extract post details
+        const caption = $(selectors.captionSelector).text().trim();
+        const likes = parseInt($(selectors.likeSelector).text().replace(/[^0-9]/g, ''), 10) || 0;
+        const shares = parseInt($(selectors.shareSelector).text().replace(/[^0-9]/g, ''), 10) || 0;
+
+        // Match keywords in the caption
+        const keywordsMatched = keywords.filter((keyword) => caption.toLowerCase().includes(keyword.toLowerCase()));
+
+        // Save to Dataset only if keywords match
+        if (keywordsMatched.length > 0) {
+            await Dataset.pushData({
+                platform,
+                url,
+                caption,
+                likes,
+                shares,
+                keywordsMatched,
+            });
+        }
+    },
+});
+
+// Enqueue URLs for scraping
+crawler.addRequests(platformUrls.map((url) => ({ url })));
+
+// Run scraper
+await crawler.run();
+
+await Actor.exit();

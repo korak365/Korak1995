@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output Schema for Viral Hook Library Scraper",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Hook Collection Overview",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}
